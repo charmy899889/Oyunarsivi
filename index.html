@@ -7,124 +7,165 @@
 <link rel="icon" href="favicon.ico">
 <meta name="description" content="Flaş oyunlarını Ruffle ile tarayıcında oyna.">
 <style>
+:root{--mavi:#0070c9;--turuncu:#e8743a;--yesil:#00a174;--koyu:#12384f}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:"Segoe UI","Frutiger","Trebuchet MS",Verdana,sans-serif;color:#0d3b57;
-background:radial-gradient(ellipse at 20% 0%,#fff 0,transparent 45%),linear-gradient(180deg,#5fc3f0 0%,#9fe0f7 38%,#d8f3d0 78%,#7fd36a 100%) fixed;
-display:flex;flex-direction:column;min-height:100%}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI","Frutiger","Trebuchet MS",Verdana,sans-serif;color:var(--koyu);
+background:radial-gradient(ellipse at 15% 0%,#fff 0,transparent 42%),linear-gradient(180deg,#58bff0 0%,#a4e2f8 36%,#dcf4d2 76%,#86d870 100%) fixed}
 .bubble{position:fixed;border-radius:50%;pointer-events:none;z-index:0;
 background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(120,210,255,.25) 100%);
-border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 -6px 12px rgba(80,180,230,.25)}
-header,main{position:relative;z-index:1}
-header{padding:14px 22px;display:flex;align-items:center;gap:14px}
-.logo{width:46px;height:46px;border-radius:50%;flex:none;
-background:radial-gradient(circle at 32% 25%,#fff 0,#b9ecff 28%,#2aa8e0 70%,#117ab0);
-box-shadow:0 3px 8px rgba(0,80,130,.4),inset 0 -4px 8px rgba(0,90,150,.35)}
-h1{margin:0;font-size:1.65rem;font-weight:600;letter-spacing:.2px;color:#fff;
-text-shadow:0 1px 0 #1b7fb3,0 2px 6px rgba(0,70,120,.55)}
-h1 small{display:block;font-size:.8rem;font-weight:400;text-shadow:0 1px 3px rgba(0,70,120,.6)}
-main{flex:1;display:grid;grid-template-columns:340px 1fr;gap:16px;padding:0 22px 22px;min-height:0}
-.glass{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.45));
-border:1px solid rgba(255,255,255,.9);border-radius:18px;
+border:1px solid rgba(255,255,255,.7)}
+.wrapper{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 16px 16px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.5));border:1px solid #fff;border-radius:18px;
 box-shadow:0 8px 24px rgba(10,90,140,.28),inset 0 1px 0 #fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.side{display:flex;flex-direction:column;padding:14px;min-height:0;height:calc(100vh - 100px)}
-.search{display:flex;gap:8px;margin-bottom:8px}
-input[type=search]{flex:1;min-width:0;padding:10px 14px;font:inherit;border-radius:999px;border:1px solid #7cc4e6;
-background:linear-gradient(180deg,#e9f7ff,#fff);box-shadow:inset 0 2px 4px rgba(0,90,140,.2);color:#0d3b57}
-input[type=search]:focus{outline:3px solid #46c15a}
-.count{font-size:.85rem;margin:0 4px 8px;color:#2b6b8a}
+/* üst bölüm: sol menü | logo | arama */
+.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 0}
+.menu-bar{display:flex;gap:18px;flex-wrap:wrap}
+.menu-bar button{font:inherit;font-size:1.05rem;color:var(--koyu);background:none;border:0;padding:4px 2px;cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.menu-bar button span{color:var(--turuncu);font-weight:700}
+.menu-bar button:hover{text-decoration:underline}
+.menu-bar button:focus-visible{outline:3px solid var(--yesil);border-radius:6px}
+.h-middle{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:50%;flex:none;
+background:radial-gradient(circle at 32% 25%,#fff 0,#c3f0ff 26%,#2aa8e0 68%,#0f78ae);
+box-shadow:0 3px 8px rgba(0,80,130,.4),inset 0 -5px 9px rgba(0,90,150,.35)}
+h1{margin:0;font-size:1.7rem;line-height:1.05;font-weight:700;color:#fff;
+text-shadow:0 1px 0 #1478b0,0 2px 7px rgba(0,70,120,.6)}
+h1 small{display:block;font-size:.78rem;font-weight:400}
+.h-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.s-cont{display:flex;width:100%;max-width:340px}
+input[type=search]{flex:1;min-width:0;padding:10px 16px;font:inherit;border:1px solid #6fbbe3;border-right:0;border-radius:999px 0 0 999px;
+background:linear-gradient(180deg,#e6f6ff,#fff);box-shadow:inset 0 2px 4px rgba(0,90,140,.2);color:var(--koyu)}
+input[type=search]:focus{outline:3px solid var(--yesil)}
+.icon-ara{padding:0 18px;display:flex;align-items:center;color:#fff;font-weight:600;border-radius:0 999px 999px 0;border:1px solid #d65f26;text-shadow:0 1px 2px rgba(120,40,0,.6);
+background:linear-gradient(180deg,#ffb27f 0,#f08144 50%,#e8743a 51%,#f79660 100%)}
+#favBtn{font:inherit;background:none;border:0;cursor:pointer;color:var(--koyu);padding:2px 4px}
+#favBtn[aria-pressed=true]{font-weight:700;color:var(--turuncu)}
+#favBtn:focus-visible{outline:3px solid var(--yesil)}
+/* içerik */
+.content{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.side{display:flex;flex-direction:column;padding:14px;height:calc(100vh - 120px);min-height:420px}
+.side h2,.bar h2{margin:0 0 4px;font-size:1.1rem}
+.side h2 span{color:var(--turuncu)}
+.count{font-size:.85rem;margin:0 2px 8px;color:#2b6b8a}
 ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;border-radius:12px}
-li button{display:block;width:100%;text-align:left;font:inherit;color:#0d3b57;cursor:pointer;
-padding:9px 14px;margin:0 0 4px;border:1px solid rgba(255,255,255,.9);border-radius:10px;
-background:linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(214,241,255,.8) 50%,rgba(180,228,250,.75) 51%,rgba(222,246,255,.9) 100%);
-box-shadow:0 1px 3px rgba(10,90,140,.25)}
+li{position:relative}
+li button{display:block;width:100%;text-align:left;font:inherit;color:var(--koyu);cursor:pointer;padding:9px 34px 9px 14px;margin:0 0 4px;border:1px solid #fff;border-radius:10px;
+background:linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(214,241,255,.8) 50%,rgba(180,228,250,.75) 51%,rgba(222,246,255,.9) 100%);box-shadow:0 1px 3px rgba(10,90,140,.25)}
 li button:hover{background:linear-gradient(180deg,#fff 0,#e4ffe0 50%,#b5f0a8 51%,#e9ffe4 100%)}
-li button:focus-visible{outline:3px solid #46c15a}
+li button:focus-visible{outline:3px solid var(--yesil)}
 li button[aria-current=true]{color:#fff;text-shadow:0 1px 2px rgba(0,80,20,.6);border-color:#8fe07f;
-background:linear-gradient(180deg,#8fe36f 0,#4fc23a 50%,#2fa828 51%,#59cf45 100%)}
-.stage{display:flex;flex-direction:column;padding:14px;min-width:0;height:calc(100vh - 100px)}
+background:linear-gradient(180deg,#6fe0b6 0,#1ec08c 50%,#00a174 51%,#35c79c 100%)}
+li .y{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--turuncu);pointer-events:none}
+li button[aria-current=true]+.y{color:#fff}
+.stage{display:flex;flex-direction:column;padding:14px;min-width:0;height:calc(100vh - 120px);min-height:420px}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.bar h2{flex:1;margin:0;font-size:1.15rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btn{font:inherit;color:#fff;cursor:pointer;padding:7px 16px;border-radius:999px;border:1px solid #1e8cc0;
-text-shadow:0 1px 2px rgba(0,60,100,.6);
-background:linear-gradient(180deg,#8fdcff 0,#37b4ec 50%,#1a9ad8 51%,#52c4f4 100%);box-shadow:0 2px 5px rgba(0,80,130,.4),inset 0 1px 0 rgba(255,255,255,.8)}
-.btn:hover{filter:brightness(1.08)}.btn[hidden]{display:none}
-#player{flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#0b2a3b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 8px rgba(0,60,100,.4);position:relative}
+.bar h2{flex:1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font:inherit;color:#fff;cursor:pointer;padding:7px 16px;border-radius:999px;border:1px solid #1e8cc0;text-shadow:0 1px 2px rgba(0,60,100,.6);
+background:linear-gradient(180deg,#8fdcff 0,#37b4ec 50%,#0070c9 51%,#52c4f4 100%);box-shadow:0 2px 5px rgba(0,80,130,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--yesil)}.btn[hidden]{display:none}
+#player{flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#0b2a3b;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 8px rgba(0,60,100,.4)}
 #player ruffle-player{width:100%;height:100%}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#cdeeff;font-size:1.1rem}
-footer{position:relative;z-index:1;text-align:center;font-size:.8rem;padding:0 12px 12px;color:#0d3b57}
-@media(max-width:800px){
-main{grid-template-columns:1fr;padding:0 12px 12px}
-.side{height:42vh}.stage{height:62vh}h1{font-size:1.25rem}}
+footer{text-align:center;font-size:.8rem;padding:14px 0 0}
+@media(max-width:860px){
+.header{grid-template-columns:1fr;justify-items:center;text-align:center}
+.h-right{align-items:center;width:100%}.menu-bar{justify-content:center}
+.content{grid-template-columns:1fr}
+.side{height:44vh}.stage{height:64vh}h1{font-size:1.35rem}}
 @media(prefers-reduced-motion:no-preference){.bubble{animation:float 9s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-22px)}}}
 </style>
 </head>
 <body>
-<span class="bubble" style="width:90px;height:90px;left:6%;top:62%"></span>
-<span class="bubble" style="width:46px;height:46px;left:44%;top:12%;animation-delay:-3s"></span>
-<span class="bubble" style="width:130px;height:130px;right:5%;top:48%;animation-delay:-5s"></span>
-<span class="bubble" style="width:30px;height:30px;right:30%;bottom:8%;animation-delay:-2s"></span>
+<span class="bubble" style="width:90px;height:90px;left:5%;top:62%"></span>
+<span class="bubble" style="width:46px;height:46px;left:46%;top:10%;animation-delay:-3s"></span>
+<span class="bubble" style="width:130px;height:130px;right:3%;top:50%;animation-delay:-5s"></span>
 
-<header>
-  <div class="logo" aria-hidden="true"></div>
-  <h1>Türk Flaş Oyun Arşivi<small>Eski güzel flaş oyunları, tarayıcında</small></h1>
-</header>
-
-<main>
-  <aside class="glass side">
-    <div class="search"><input id="ara" type="search" placeholder="Oyun ara…" aria-label="Oyun ara" autocomplete="off"></div>
-    <p class="count" id="sayi" aria-live="polite"></p>
-    <ul id="liste"></ul>
-  </aside>
-  <section class="glass stage">
-    <div class="bar">
-      <h2 id="baslik">Bir oyun seç</h2>
-      <button class="btn" id="tam" hidden>Tam ekran</button>
+<div class="wrapper">
+  <div class="header">
+    <nav class="menu-bar" aria-label="Menü">
+      <button type="button" id="hepsi"><span>tüm</span> oyunlar</button>
+      <button type="button" id="rastgele"><span>rastgele</span> oyun</button>
+    </nav>
+    <div class="h-middle">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>Türk Flaş Oyun Arşivi<small>Eski güzel flaş oyunları, tarayıcında</small></h1>
     </div>
-    <div id="player"><div class="hint" id="ipucu">Soldaki listeden bir oyuna tıkla, burada açılsın.</div></div>
-  </section>
-</main>
-<footer>Oyunlar Ruffle ile çalışır. Tüm hakları ilgili sahiplerine aittir.</footer>
+    <div class="h-right">
+      <div class="s-cont">
+        <input id="ara" type="search" placeholder="Oyun adını yaz, bulalım!" aria-label="Oyun ara" autocomplete="off">
+        <span class="icon-ara" aria-hidden="true">ara</span>
+      </div>
+      <button type="button" id="favBtn" aria-pressed="false">favorilerim [<b id="favSayi">0</b>]</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <aside class="glass side">
+      <h2 id="listeBaslik"><span>tüm</span> oyunlar</h2>
+      <p class="count" id="sayi" aria-live="polite"></p>
+      <ul id="liste"></ul>
+    </aside>
+    <section class="glass stage">
+      <div class="bar">
+        <h2 id="baslik">Bir oyun seç</h2>
+        <button class="btn" id="yildiz" hidden>☆ Favorilere ekle</button>
+        <button class="btn" id="tam" hidden>Tam ekran</button>
+      </div>
+      <div id="player"><div class="hint">Soldaki listeden bir oyuna tıkla, burada açılsın.</div></div>
+    </section>
+  </div>
+  <footer>Oyunlar Ruffle ile çalışır. Tüm hakları ilgili sahiplerine aittir.</footer>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle"></script>
 <script>
-const tr = s => s.toLocaleLowerCase('tr');
-const ul = document.getElementById('liste'), ara = document.getElementById('ara'),
-      sayi = document.getElementById('sayi'), kutu = document.getElementById('player'),
-      baslik = document.getElementById('baslik'), tam = document.getElementById('tam');
-let oyunlar = [], aktif = null, ruffle = null;
+const $ = id => document.getElementById(id), tr = s => s.toLocaleLowerCase('tr');
+const ul=$('liste'), ara=$('ara'), sayi=$('sayi'), kutu=$('player'), baslik=$('baslik'),
+      tam=$('tam'), yildiz=$('yildiz'), favBtn=$('favBtn');
+let oyunlar=[], aktif=null, ruffle=null, sadeceFav=false, fav=new Set();
+try{ fav=new Set(JSON.parse(localStorage.getItem('tfoa_fav')||'[]')); }catch(e){}
+const kaydet=()=>{ try{ localStorage.setItem('tfoa_fav',JSON.stringify([...fav])); }catch(e){} };
 
 function ciz(){
-  const q = tr(ara.value.trim());
-  const sonuc = oyunlar.filter(o => tr(o.ad).includes(q));
-  ul.innerHTML = '';
-  const f = document.createDocumentFragment();
-  sonuc.forEach(o => {
-    const li = document.createElement('li'), b = document.createElement('button');
-    b.textContent = o.ad; b.type = 'button';
-    if (o === aktif) b.setAttribute('aria-current','true');
-    b.onclick = () => ac(o);
-    li.appendChild(b); f.appendChild(li);
+  const q=tr(ara.value.trim());
+  const sonuc=oyunlar.filter(o=>tr(o.ad).includes(q)&&(!sadeceFav||fav.has(o.dosya)));
+  ul.innerHTML='';
+  const f=document.createDocumentFragment();
+  sonuc.forEach(o=>{
+    const li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.textContent=o.ad; b.onclick=()=>ac(o);
+    if(o===aktif) b.setAttribute('aria-current','true');
+    li.appendChild(b);
+    if(fav.has(o.dosya)){ const y=document.createElement('span'); y.className='y'; y.textContent='★'; li.appendChild(y); }
+    f.appendChild(li);
   });
   ul.appendChild(f);
-  sayi.textContent = sonuc.length ? sonuc.length + ' oyun' : 'Bu aramayla eşleşen oyun yok.';
+  $('listeBaslik').innerHTML = sadeceFav ? '<span>favori</span> oyunlarım' : '<span>tüm</span> oyunlar';
+  sayi.textContent = sonuc.length ? sonuc.length+' oyun' : (sadeceFav&&!q ? 'Henüz favorin yok. Bir oyunu açıp ☆ düğmesine bas.' : 'Bu aramayla eşleşen oyun yok.');
+  $('favSayi').textContent=fav.size;
+  favBtn.setAttribute('aria-pressed',sadeceFav);
 }
-
+function yildizGuncelle(){ if(aktif) yildiz.textContent = fav.has(aktif.dosya)?'★ Favorilerde':'☆ Favorilere ekle'; }
 function ac(o){
-  aktif = o; baslik.textContent = o.ad; tam.hidden = false;
-  kutu.innerHTML = '';
-  ruffle = window.RufflePlayer.newest().createPlayer();
+  aktif=o; baslik.textContent=o.ad; tam.hidden=false; yildiz.hidden=false; yildizGuncelle();
+  kutu.innerHTML='';
+  ruffle=window.RufflePlayer.newest().createPlayer();
   kutu.appendChild(ruffle);
   ruffle.load(encodeURI(o.dosya));
   ciz();
-  if (innerWidth <= 800) kutu.scrollIntoView({behavior:'smooth'});
+  if(innerWidth<=860) kutu.scrollIntoView({behavior:'smooth'});
 }
-tam.onclick = () => ruffle && ruffle.enterFullscreen && ruffle.enterFullscreen();
-ara.addEventListener('input', ciz);
+yildiz.onclick=()=>{ if(!aktif) return; fav.has(aktif.dosya)?fav.delete(aktif.dosya):fav.add(aktif.dosya); kaydet(); yildizGuncelle(); ciz(); };
+favBtn.onclick=()=>{ sadeceFav=!sadeceFav; ciz(); };
+$('hepsi').onclick=()=>{ sadeceFav=false; ara.value=''; ciz(); };
+$('rastgele').onclick=()=>{ if(oyunlar.length) ac(oyunlar[Math.floor(Math.random()*oyunlar.length)]); };
+tam.onclick=()=>ruffle&&ruffle.enterFullscreen&&ruffle.enterFullscreen();
+ara.addEventListener('input',ciz);
 
-fetch('games.json').then(r => r.json()).then(d => { oyunlar = d; ciz(); })
-  .catch(() => { sayi.textContent = 'Oyun listesi yüklenemedi (games.json bulunamadı).'; });
+fetch('games.json').then(r=>r.json()).then(d=>{oyunlar=d;ciz();})
+ .catch(()=>{sayi.textContent='Oyun listesi yüklenemedi (games.json bulunamadı).';});
 </script>
 </body>
 </html>
